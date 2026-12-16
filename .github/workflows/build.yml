@@ -12,8 +12,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Checkout repository (SHA-256 Compatible)
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME:-main}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
