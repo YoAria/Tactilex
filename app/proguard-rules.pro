@@ -1,0 +1,1 @@
+# TactileX ProGuard rules
